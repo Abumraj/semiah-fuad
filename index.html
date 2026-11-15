@@ -64,7 +64,7 @@ nav .mono{font-family:'Pinyon Script',cursive;font-size:1.9rem;line-height:1;tex
 nav ul{display:flex;gap:clamp(12px,2.6vw,34px);list-style:none;margin:0;padding:0}
 nav a.l{text-decoration:none;font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;opacity:.85;transition:.3s}
 nav a.l:hover{opacity:1;color:var(--gold-lt)}
-@media(max-width:620px){nav li:nth-child(2){display:none}nav a.l{letter-spacing:.14em;font-size:.64rem}}
+@media(max-width:620px){nav a.l{letter-spacing:.14em;font-size:.64rem}}
 
 /* ---------- hero ---------- */
 .hero{min-height:100vh;min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:110px 20px 90px;background:
@@ -266,6 +266,29 @@ section{position:relative}
 .rsvp .sec-title{margin-bottom:4px}
 .thanks{max-width:560px;margin:0 auto}
 
+
+/* ---------- pages + transition ---------- */
+.page{display:none}
+.page.active{display:block;animation:pageIn .9s ease both}
+@keyframes pageIn{from{transform:translateY(18px)}to{transform:none}}
+nav a.l.active{color:var(--gold-lt);opacity:1;box-shadow:0 2px 0 var(--gold)}
+.nextbar{background:linear-gradient(#150a28,#10071f);text-align:center;padding:70px 20px 84px;color:var(--lilac)}
+.nextbar .label{display:block;margin-bottom:18px}
+.hb{display:inline-block;animation:beat 1.6s ease-in-out infinite}
+.wipe{position:fixed;inset:0;z-index:110;pointer-events:none;visibility:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#5b2aa8 0%,#2a1450 55%,#10071f 100%);clip-path:circle(0% at 50% 50%)}
+.wipe.in{visibility:visible;pointer-events:all;animation:irisIn .65s cubic-bezier(.7,0,.2,1) forwards}
+.wipe.out{visibility:visible;pointer-events:all;clip-path:circle(150% at 50% 50%);animation:irisOut .8s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes irisIn{from{clip-path:circle(0% at var(--x,50%) var(--y,50%))}to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+@keyframes irisOut{from{clip-path:circle(150% at 50% 50%)}to{clip-path:circle(0% at 50% 50%)}}
+.wipe-in{text-align:center;opacity:0}
+.wipe-in .mono{font-size:clamp(3.6rem,15vw,5.8rem);line-height:1}
+.wipe-h{font-size:2.6rem;margin:6px 0;animation:beat 1s ease-in-out infinite}
+.wipe-l{font-family:'Josefin Sans',sans-serif;letter-spacing:.34em;text-transform:uppercase;font-size:.74rem;color:var(--gold-lt)}
+.wipe.in .wipe-in{animation:wIn .5s .3s forwards}
+.wipe.out .wipe-in{opacity:1;animation:wOut .5s forwards}
+@keyframes wIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes wOut{to{opacity:0;transform:scale(1.08)}}
+
 /* footer */
 footer{background:#0d0618;color:var(--lilac);text-align:center;padding:90px 20px 70px;position:relative;overflow:hidden}
 footer .script{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.1;margin:0}
@@ -285,6 +308,7 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div class="wipe" id="wipe" aria-hidden="true"><div class="wipe-in"><div class="mono script gold">F&amp;S</div><div class="wipe-h">❤️</div><div class="wipe-l" id="wipeLabel"></div></div></div>
 <div id="progress"></div>
 
 <!-- ============ ENVELOPE GATE ============ -->
@@ -302,7 +326,7 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
       <div class="env-flap"></div>
       <button class="seal" id="seal" aria-label="Open the invitation">F&amp;S</button>
     </div>
-    <div class="label tap">Tap the seal to open 🤍</div>
+    <div class="label tap">Tap the seal to open ❤️</div>
     <button class="namebtn" id="nameBtn" type="button">Not you? Change name</button>
     <form class="nameform" id="nameForm">
       <input type="text" id="nameIn" maxlength="30" placeholder="Your name" aria-label="Your name">
@@ -313,16 +337,17 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
 
 <!-- ============ NAV ============ -->
 <nav>
-  <a class="mono gold" href="#top" aria-label="Top">F&amp;S</a>
+  <a class="mono gold" href="#" data-go="home" aria-label="Home">F&amp;S</a>
   <ul>
-    <li><a class="l" href="#story">Our Story</a></li>
-    <li><a class="l" href="#dress">Dress Code</a></li>
-    <li><a class="l" href="#details">Details</a></li>
-    <li><a class="l" href="#rsvp">RSVP</a></li>
+    <li><a class="l" href="#" data-go="story">Our Story</a></li>
+    <li><a class="l" href="#" data-go="details">Details</a></li>
+    <li><a class="l" href="#" data-go="rsvp">RSVP</a></li>
   </ul>
 </nav>
 
 <!-- ============ HERO ============ -->
+<main id="pages">
+<div class="page active" data-page="home">
 <header class="hero" id="top">
   <div class="stars" id="stars"></div>
   <svg class="ring" viewBox="-300 -300 600 600" aria-hidden="true" id="ring"></svg>
@@ -338,9 +363,9 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
     </h1>
     <div class="when">May 7 &amp; 8, 2027 &nbsp;·&nbsp; <b>Triumph Hotels and Events</b></div>
     <div class="bless" lang="ar">بَارَكَ اللَّهُ لَكُمَا</div>
-    <a class="cta label" href="#rsvp">RSVP</a>
+    <a class="cta label" href="#" data-go="rsvp">RSVP</a>
   </div>
-  <a class="scroll" href="#invite" aria-label="Scroll down">⌄</a>
+  <a class="scroll" href="#" data-scroll="invite" aria-label="Scroll down">⌄</a>
 </header>
 
 <!-- ============ INVITATION CARD ============ -->
@@ -364,15 +389,18 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
       <div class="kids" style="margin-top:14px">Bakenne Fuad</div>
       <div class="amp-s">&amp;</div>
       <div class="kids">Raji Semiah</div>
-      <div class="orn"><i></i><b>♥</b><i></i></div>
+      <div class="orn"><i></i><b>❤️</b><i></i></div>
       <p class="msg">We're so excited to celebrate the beginning of our forever with you!</p>
       <p class="msg">Thank you for being part of our love story. Our wedding day will be filled with laughter, love, and joy — and we can't wait to share it with our family and friends. 💐</p>
       <p class="rsvp-by">Please RSVP by April 8th, 2027.</p>
-      <a class="btn" href="#rsvp" style="margin-top:14px">RSVP</a>
+      <a class="btn" href="#" data-go="rsvp" style="margin-top:14px">RSVP</a>
     </div>
   </div>
 </section>
 
+<section class="nextbar"><span class="label">Continue</span><a class="btn" href="#" data-go="story"><span class="hb">❤️</span> Our Love Story</a></section>
+</div>
+<div class="page" data-page="story">
 <!-- ============ STORY ============ -->
 <section class="story" id="story">
   <div class="garland bl" data-g=".8"></div><div class="garland br" data-g=".8"></div>
@@ -387,7 +415,7 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
       <div class="beat reveal"><span class="dot">💍</span><div class="card"><span class="label ch-l">The Question</span>
         <p><em>Then came the question that changed everything:</em></p>
         <p class="q">"Will you marry me?"</p>
-        <p>And without hesitation, the answer was <strong>YES!</strong> 🤍</p></div></div>
+        <p>And without hesitation, the answer was <strong>YES!</strong> ❤️</p></div></div>
       <div class="beat reveal"><span class="dot">✨</span><div class="card"><span class="label ch-l">Today</span>
         <p>Now, here we are — no longer strangers, not just friends, but forever partners.</p></div></div>
     </div>
@@ -397,6 +425,9 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
   </div>
 </section>
 
+<section class="nextbar"><span class="label">Continue</span><a class="btn" href="#" data-go="details"><span class="hb">❤️</span> The Details</a></section>
+</div>
+<div class="page" data-page="details">
 <!-- ============ DETAILS ============ -->
 <section class="details" id="details">
   <div class="garland tl" data-g=".6"></div><div class="garland tr" data-g=".6"></div>
@@ -466,6 +497,9 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
   </div>
 </section>
 
+<section class="nextbar"><span class="label">Continue</span><a class="btn" href="#" data-go="rsvp"><span class="hb">❤️</span> Will You Join Us?</a></section>
+</div>
+<div class="page" data-page="rsvp">
 <!-- ============ COUNTDOWN + DUA ============ -->
 <section class="count" id="count">
   <div class="wrap">
@@ -530,6 +564,9 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
   </div>
 </section>
 
+</div>
+</main>
+
 <footer>
   <div class="garland bl" data-g=".6"></div><div class="garland br" data-g=".6"></div>
   <div style="position:relative;z-index:2">
@@ -537,7 +574,8 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
     <div class="label reveal d1" style="color:var(--gold-lt)">May 7 &amp; 8, 2027</div>
     <p class="ar reveal d2" lang="ar">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
     <p class="tr reveal d2">With love, and with gratitude to every guest who makes our day complete.</p>
-    <div class="hearts reveal d3">🤍 🌸 💍 🌸 🤍</div>
+    <div class="hearts reveal d3">❤️ 🌸 💍 🌸 ❤️</div>
+    <p class="reveal d3" style="margin-top:30px"><a class="btn ghost" href="#" data-go="home">❤️ Back to the beginning</a></p>
   </div>
 </footer>
 
@@ -627,7 +665,7 @@ $$('.garland').forEach(buildGarland);
   for(var k=0;k<24;k++){ var a=k*15; r+='<g transform="rotate('+a+') translate(0,-262)"><ellipse rx="4" ry="11" fill="'+(k%2?'#f8d7de':'#d9c8f5')+'" opacity=".75"/></g>'; }
   ring.innerHTML=r;
   // floating emoji
-  var fl=$('#floaters'), em=['🌸','🤍','✨','🕊️','💐','🌷','💍','🌺','🌹'], fh='';
+  var fl=$('#floaters'), em=['❤️','🌸','❤️','✨','🕊️','💐','❤️','💍','🌷','🌹'], fh='';
   for(var j=0;j<14;j++) fh+='<span style="left:'+(4+Math.random()*92)+'%;font-size:'+(18+Math.random()*20)+'px;animation-duration:'+(11+Math.random()*9)+'s;animation-delay:'+(Math.random()*12)+'s">'+em[j%em.length]+'</span>';
   fl.innerHTML=fh;
 })();
@@ -637,18 +675,23 @@ var cv=$('#fx'), ctx=cv.getContext('2d'), W=0,H=0,DPR=Math.min(2,window.devicePi
 function size(){ W=window.innerWidth; H=window.innerHeight; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
 size(); window.addEventListener('resize',size);
 var parts=[], PCOL=['#f8d7de','#f4c3a5','#e6d4fa','#ffffff','#f3b9c4','#d9c8f5','#f1dc9b'], CCOL=['#c9a45c','#f1dc9b','#8b5cf6','#d9c8f5','#f4c3a5','#ffffff','#f8d7de'];
-var EMO=['🌸','🤍','✨','💐','🌷','🕊️','💍','🌹','🎉','🌺'];
+var EMO=['❤️','🌸','❤️','🤍','✨','💐','❤️','🌷','🕊️','💍','🌹','❤️','🎉','🌺'];
 var MAX=260;
 function rnd(a,b){return a+Math.random()*(b-a)}
 function addPetal(x,y){ parts.push({t:'p',x:x,y:y,vx:rnd(-.3,.5),vy:rnd(.6,1.5),r:rnd(0,6.28),vr:rnd(-.03,.03),s:rnd(6,12),c:PCOL[(Math.random()*PCOL.length)|0],a:rnd(.6,.95),sw:rnd(.4,1.2),sp:rnd(.01,.03),tm:rnd(0,100),life:9999}); }
 function addConf(x,y,vx,vy){ parts.push({t:'c',x:x,y:y,vx:vx,vy:vy,r:rnd(0,6.28),vr:rnd(-.3,.3),s:rnd(5,10),c:CCOL[(Math.random()*CCOL.length)|0],a:1,tm:rnd(0,10),life:rnd(90,170)}); }
-function addEmo(x,y,vx,vy,size){ parts.push({t:'e',x:x,y:y,vx:vx,vy:vy,s:size||rnd(18,30),e:EMO[(Math.random()*EMO.length)|0],a:1,life:rnd(70,120),age:0,tm:0}); }
+function addEmo(x,y,vx,vy,size,emo){ parts.push({t:'e',x:x,y:y,vx:vx,vy:vy,s:size||rnd(18,30),e:emo||EMO[(Math.random()*EMO.length)|0],a:1,life:rnd(70,120),age:0,tm:0}); }
 function count(t){var n=0;for(var i=0;i<parts.length;i++)if(parts[i].t===t)n++;return n}
 function burst(x,y,n,emojis){
   if(reduce) return;
   n = n||36;
   for(var i=0;i<n;i++){ var an=rnd(0,6.28), sp=rnd(2,9); addConf(x,y,Math.cos(an)*sp,Math.sin(an)*sp-3); }
   for(var j=0;j<(emojis===undefined?8:emojis);j++){ var a2=rnd(-2.6,-.5), s2=rnd(2,6); addEmo(x,y,Math.cos(a2)*s2,Math.sin(a2)*s2-1); }
+  trim();
+}
+function hearts(x,y,n){
+  if(reduce) return;
+  for(var i=0;i<n;i++){ var a=rnd(-2.8,-.3), sp=rnd(2,7); addEmo(x,y,Math.cos(a)*sp,Math.sin(a)*sp-2,rnd(18,34),'❤️'); }
   trim();
 }
 function cannon(){
@@ -747,7 +790,7 @@ tick(); setInterval(tick,1000);
 var duas=0, duaLines=['Ameen 🤍','Baarakallahu feekum 🌸','May your home be filled with mercy 🕊️','Ameen, ya Rabb 💐','Forever in goodness ✨'];
 $('#duaBtn').addEventListener('click',function(e){
   duas++; var r=this.getBoundingClientRect();
-  burst(r.left+r.width/2,r.top,18,10);
+  burst(r.left+r.width/2,r.top,18,10); hearts(r.left+r.width/2,r.top,8);
   $('#duaN').textContent = duas+' dua'+(duas>1?'s':'')+' sent from you · '+duaLines[duas%duaLines.length];
 });
 
@@ -780,6 +823,42 @@ $('#copyBtn').addEventListener('click',function(){
   try{ navigator.clipboard.writeText(txt).then(function(){note.textContent='Copied — paste it into a message to the family 🤍'},function(){note.textContent='Could not copy automatically. Please select the text above and copy it.'}); }
   catch(e){ note.textContent='Could not copy automatically. Please select the text above and copy it.'; }
 });
+
+/* ---------- page navigation with floral iris wipe ---------- */
+var PAGE_TITLES={home:'The Invitation',story:'Our Love Story',details:'The Details',rsvp:'Will You Join Us?'};
+var currentPage='home', navBusy=false, wipe=$('#wipe'), wipeLabel=$('#wipeLabel');
+function setPage(name){
+  $$('.page').forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-page')===name); });
+  $$('nav a.l').forEach(function(a){ a.classList.toggle('active',a.getAttribute('data-go')===name); });
+  currentPage=name;
+}
+function jumpTop(){ var h=document.documentElement, prev=h.style.scrollBehavior; h.style.scrollBehavior='auto'; window.scrollTo(0,0); h.style.scrollBehavior=prev; }
+function goPage(name,ev,el){
+  if(navBusy||!PAGE_TITLES[name]) return;
+  if(name===currentPage){ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); return; }
+  if(reduce){ setPage(name); jumpTop(); return; }
+  navBusy=true;
+  var x=window.innerWidth/2, y=window.innerHeight/2;
+  if(ev && (ev.clientX||ev.clientY)){ x=ev.clientX; y=ev.clientY; }
+  else if(el){ var r=el.getBoundingClientRect(); x=r.left+r.width/2; y=r.top+r.height/2; }
+  wipe.style.setProperty('--x',x+'px'); wipe.style.setProperty('--y',y+'px');
+  wipeLabel.textContent=PAGE_TITLES[name];
+  wipe.className='wipe in';
+  hearts(x,y,12);
+  setTimeout(function(){
+    setPage(name); jumpTop();
+    wipe.className='wipe out';
+    rain(10); hearts(window.innerWidth/2,window.innerHeight*.7,10);
+  },850);
+  setTimeout(function(){ wipe.className='wipe'; navBusy=false; },1700);
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go]');
+  if(t){ e.preventDefault(); goPage(t.getAttribute('data-go'),e,t); return; }
+  var sc=e.target.closest('[data-scroll]');
+  if(sc){ e.preventDefault(); var el=document.getElementById(sc.getAttribute('data-scroll')); if(el) el.scrollIntoView({behavior:reduce?'auto':'smooth'}); }
+});
+setPage('home');
 })();
 </script>
 </body>
