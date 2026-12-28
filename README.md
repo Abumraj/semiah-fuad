@@ -29,9 +29,9 @@ fuller letter (Ajokemi has one).
 `bridesmaid-links.html` makes one link per name: type the names, one per line,
 then copy each link or send it on WhatsApp.
 
-The Yes button opens WhatsApp with a ready reply. Put Semiah's number in
-`SEMIAH_WHATSAPP` (international format, digits only, e.g. `2348012345678`);
-while it is empty, WhatsApp asks the bridesmaid which chat to send it to.
+The Yes button opens WhatsApp with a ready reply to Semiah's number, set in
+`SEMIAH_WHATSAPP` (international format, digits only). If it is ever left
+empty, WhatsApp asks the bridesmaid which chat to send it to.
 
 ## RSVPs
 
