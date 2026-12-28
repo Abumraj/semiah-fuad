@@ -152,6 +152,15 @@ section{position:relative}
 .beat .card{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(201,164,92,.28);border-radius:18px;padding:24px 26px;backdrop-filter:blur(6px)}
 .beat .card p{margin:0 0 .8em}.beat .card p:last-child{margin:0}
 .beat .ch-l{color:var(--gold-lt);margin-bottom:6px;display:block}
+.beat.reveal{transform:translate(-40px,24px)}
+.beat.reveal:nth-child(even){transform:translate(40px,24px)}
+.beat.reveal.in{transform:none}
+.beat .card p{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
+.beat.in .card p{opacity:1;transform:none}
+.beat.in .card p:nth-of-type(2){transition-delay:.35s}.beat.in .card p:nth-of-type(3){transition-delay:.7s}
+.beat .dot{scale:.4;opacity:0;transition:scale .8s cubic-bezier(.2,1.6,.3,1) .2s,opacity .5s .2s}
+.beat.in .dot{scale:1;opacity:1}
+@media(max-width:720px){.beat.reveal,.beat.reveal:nth-child(even){transform:translate(0,30px)}.beat.reveal.in{transform:none}}
 .q{font-family:'Pinyon Script',cursive;font-size:2.4rem;color:var(--gold-lt);line-height:1.2}
 .finale{text-align:center;margin-top:20px}
 .finale .script{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.1}
@@ -264,6 +273,14 @@ section{position:relative}
 .rcard .btn.ghost{color:#4a2a8a;border-color:var(--gold)}
 .rcard .btn.ghost:hover{background:var(--gold);color:#2a1450}
 .rsvp .sec-title{margin-bottom:4px}
+.rfields{text-align:left;max-width:380px;margin:18px auto 0}
+.rfields label{display:block;font-family:'Josefin Sans',sans-serif;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#8a6a2a;margin:14px 0 6px}
+.rfields input,.rfields textarea{width:100%;font:inherit;font-size:1.08rem;padding:10px 14px;border-radius:12px;border:1px solid rgba(201,164,92,.55);background:#fff;color:#2a1a40}
+.rfields textarea{resize:vertical;min-height:60px}
+.rfields input:focus,.rfields textarea:focus{outline:2px solid var(--violet);outline-offset:1px}
+.rfields .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rc-err{color:#b3261e;font-size:1rem;margin:10px 0 0}
+.rc-err:empty{display:none}
 .thanks{max-width:560px;margin:0 auto}
 
 
@@ -299,6 +316,7 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
+ .beat.reveal,.beat .card p,.beat .dot{opacity:1!important;transform:none!important;scale:1!important}
  .names span.ch,.hero .kicker,.hero .when,.hero .bless,.cta{opacity:1!important;transform:none!important;filter:none!important}
  .garland .pop{scale:1}
 }
@@ -408,10 +426,16 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
     <h2 class="sec-title script reveal gold">Our Love Story</h2>
     <p class="sec-sub label reveal d1">Our Story</p>
     <div class="tline">
-      <div class="beat reveal"><span class="dot">🌍</span><div class="card"><span class="label ch-l">Chapter One</span>
-        <p>We met as strangers in the far North, two paths crossing at just the right time. What began as a simple friendship grew into something beautiful. We became each other's safe place, learning, understanding, and navigating every season of life side by side.</p></div></div>
-      <div class="beat reveal"><span class="dot">🌱</span><div class="card"><span class="label ch-l">Chapter Two</span>
-        <p>Through the highs and lows, our bond only deepened. Our love didn't just survive; it flourished, becoming stronger and more intentional with every step. Somewhere along the journey, I knew we were meant to be.</p></div></div>
+      <div class="beat reveal"><span class="dot">🤝</span><div class="card"><span class="label ch-l">Chapter One</span>
+        <p>We met as friends, two paths crossing at the right time. What began as friendship grew into something beautiful. My wife and I became each other's safe place, best of friends, understanding, learning, and navigating every season of life side by side.</p>
+        <p>From the day I set my eyes on you (Semiat), you're my favourite thought before sleep and the easiest yes my heart has ever made.</p></div></div>
+      <div class="beat reveal"><span class="dot">🤲</span><div class="card"><span class="label ch-l">Chapter Two</span>
+        <p>My prayers feel a little fuller whenever I picture us side by side. I promise to lead with patience, grace, and a heart that chooses you again and again. You make me want to be a better man without even trying. Thank you for being my partner, my best friend, and my rest.</p>
+        <p>Through the highs and lows, our bond only deepened. Our love did not survive, it flourished, becoming stronger and more intentional with every step. Somewhere along our journey, I knew we were meant to be.</p></div></div>
+      <div class="beat reveal"><span class="dot">💞</span><div class="card"><span class="label ch-l">Chapter Three</span>
+        <p>The day I met you, Allah fulfilled my prayers. You are not just part of my life, you are the reason so many parts of it make sense. I trust you completely, and I am grateful for you every single day.</p>
+        <p>I look forward to every moment we share; being with you rejuvenates and motivates me to be better. I can't wait till we are chasing our goals together all the time. Your love has made my heart three times bigger. I trust your principles and the genuine care you have for the people around you.</p>
+        <p>Thank you for being part of my life, you are my favourite part. I am beyond lucky to have fallen in love with my best friend. When I see myself twenty years down the line, I see you sitting next to me.</p></div></div>
       <div class="beat reveal"><span class="dot">💍</span><div class="card"><span class="label ch-l">The Question</span>
         <p><em>Then came the question that changed everything:</em></p>
         <p class="q">"Will you marry me?"</p>
@@ -533,12 +557,22 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
       <div class="label rc-d">May 7 &amp; 8, 2027</div>
       <div class="orn"><i></i><b>🌸</b><i></i></div>
       <p class="rc-by">Kindly respond by <strong>April 8th, 2027</strong></p>
+      <div class="rfields">
+        <label for="rName">Your name</label>
+        <input type="text" id="rName" maxlength="60" autocomplete="name" placeholder="Full name">
+        <label for="rPhone">Phone number</label>
+        <input type="tel" id="rPhone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="e.g. 0803 123 4567">
+        <label for="rMsg">A message for the couple <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+        <textarea id="rMsg" maxlength="500" rows="2" placeholder="Your wishes for Fuad &amp; Semiah"></textarea>
+        <input type="text" id="rWeb" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      </div>
       <div class="seats" role="group" aria-label="Number of guests">
         <span class="label">Seats</span>
         <button type="button" class="seat-btn" id="seatMinus" aria-label="Fewer guests">−</button>
         <b id="seatN">1</b>
         <button type="button" class="seat-btn" id="seatPlus" aria-label="More guests">+</button>
       </div>
+      <p class="rc-err" id="rErr" role="alert"></p>
       <div class="rc-actions">
         <button class="btn" type="button" data-att="Joyfully accepts">Joyfully accept 💐</button>
         <button class="btn ghost" type="button" data-att="Regretfully declines">Regretfully decline 🤍</button>
@@ -546,7 +580,7 @@ footer .tr{font-style:italic;max-width:560px;margin:0 auto 26px;opacity:.85}
     </div>
     <div class="form thanks" id="thanks">
       <h3 id="thanksH">Jazakallahu khayran 🌹</h3>
-      <p>Your response is ready. It has not been sent yet. Use the button below to email it to the family, or copy it and send it however you prefer.</p>
+      <p id="thanksP">Your response is ready. It has not been sent yet. Use the button below to email it to the family, or copy it and send it however you prefer.</p>
       <pre id="rsvpText" style="white-space:pre-wrap;font:inherit;background:rgba(255,255,255,.07);border-radius:12px;padding:14px;text-align:left;font-size:1.02rem"></pre>
       <div class="row">
         <a class="btn" id="mailBtn" href="#">Email my RSVP</a>
@@ -796,15 +830,57 @@ $('#duaBtn').addEventListener('click',function(e){
 
 /* ---------- RSVP card ---------- */
 var seats=1, att='';
+/* RSVPs go to the couple's Google Sheet through a Google Apps Script web app.
+   Paste the web app URL (it ends in /exec) between the quotes. Left empty, the
+   page falls back to "Email my RSVP" / "Copy RSVP". See apps-script/README.md. */
+var RSVP_ENDPOINT = '';
+var rName='', rPhone='', rMsg='';
 function rsvpText(){
-  return 'RSVP — Walimah & Nikah of Fuad & Semiah\n\nName: '+guest+'\nResponse: '+att+(att==='Joyfully accepts'?'\nGuests: '+seats:'');
+  return 'RSVP — Walimah & Nikah of Fuad & Semiah\n\nName: '+(rName||guest)+(rPhone?'\nPhone: '+rPhone:'')+'\nResponse: '+att+(att==='Joyfully accepts'?'\nGuests: '+seats:'')+(rMsg?'\nMessage: '+rMsg:'');
+}
+function fillName(){ var el=$('#rName'); if(el && !el.dataset.touched) el.value = guest; }
+fillName();
+$('#rName').addEventListener('input',function(){ this.dataset.touched=1; });
+$('#nameForm').addEventListener('submit',function(){ setTimeout(fillName,0); });
+function sendRsvp(yes){
+  var body=new URLSearchParams();
+  body.append('name',rName); body.append('phone',rPhone);
+  body.append('attending',yes?'Yes':'No'); body.append('count',yes?String(seats):'0');
+  body.append('message',rMsg); body.append('website',$('#rWeb').value);
+  body.append('link_name',guest);
+  return fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',body:body});
 }
 $('#seatMinus').addEventListener('click',function(){ seats=Math.max(1,seats-1); $('#seatN').textContent=seats; });
 $('#seatPlus').addEventListener('click',function(){ seats=Math.min(5,seats+1); $('#seatN').textContent=seats; });
 $$('[data-att]').forEach(function(b){
   b.addEventListener('click',function(){
     att=this.getAttribute('data-att'); var yes=(att==='Joyfully accepts');
-    $('#thanksH').textContent = yes ? 'Jazakallahu khayran, '+guest+' 🌹' : 'You will be missed, '+guest+' 🤍';
+    rName=$('#rName').value.replace(/\s+/g,' ').trim().slice(0,60);
+    rPhone=$('#rPhone').value.replace(/[^0-9+()\-\s]/g,'').trim().slice(0,20);
+    rMsg=$('#rMsg').value.trim().slice(0,500);
+    var err=$('#rErr');
+    if(!rName){ err.textContent='Please enter your name.'; $('#rName').focus(); return; }
+    if(RSVP_ENDPOINT && rPhone.replace(/\D/g,'').length<7){ err.textContent='Please enter a phone number so the family can reach you.'; $('#rPhone').focus(); return; }
+    err.textContent='';
+    if(RSVP_ENDPOINT){
+      var btns=$$('[data-att]'); btns.forEach(function(x){x.disabled=true});
+      var self=this, label=self.textContent; self.textContent='Sending…';
+      sendRsvp(yes).then(function(){ showThanks(yes,true); },function(){ showThanks(yes,false); })
+        .then(function(){ btns.forEach(function(x){x.disabled=false}); self.textContent=label; });
+      return;
+    }
+    showThanks(yes,false);
+  });
+});
+function showThanks(yes,sent){
+  var who=rName||guest;
+  {
+    $('#thanksH').textContent = yes ? 'Jazakallahu khayran, '+who+' 🌹' : 'You will be missed, '+who+' 🤍';
+    $('#thanksP').textContent = sent
+      ? (yes ? 'Your RSVP has been received. We look forward to celebrating with you'+(seats>1?' ('+seats+' seats in all)':'')+'.' : 'Your reply has been received. Thank you for letting us know, and please keep us in your duas.')
+      : (RSVP_ENDPOINT ? 'We could not send your reply just now. Please email it to the family, or copy it and send it however you prefer.' : 'Your response is ready. It has not been sent yet. Use the button below to email it to the family, or copy it and send it however you prefer.');
+    $('#mailBtn').style.display = sent ? 'none' : ''; $('#copyBtn').style.display = sent ? 'none' : '';
+    $('#rsvpText').style.display = sent ? 'none' : '';
     var txt=rsvpText(); $('#rsvpText').textContent=txt;
     $('#mailBtn').href='mailto:min123kabir@gmail.com?subject='+encodeURIComponent('RSVP — Fuad & Semiah')+'&body='+encodeURIComponent(txt);
     $('#copyNote').textContent='';
@@ -812,8 +888,8 @@ $$('[data-att]').forEach(function(b){
     var r=$('#thanks').getBoundingClientRect();
     if(yes){ burst(r.left+r.width/2,r.top+60,60,12); setTimeout(cannon,400); } else { burst(r.left+r.width/2,r.top+60,10,8); }
     $('#thanks').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
-  });
-});
+  }
+}
 $('#changeBtn').addEventListener('click',function(){
   $('#thanks').classList.remove('show'); $('#rcard').style.display='';
   $('#rcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});

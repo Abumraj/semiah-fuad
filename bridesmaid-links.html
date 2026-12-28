@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make bridesmaid links · Fuad &amp; Semiah</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a1450">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Josefin+Sans:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#4b2384 0%,#2a1450 45%,#120922 100%) fixed;color:#f3e9ff;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:50px 20px 70px}
+h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(2.4rem,9vw,3.4rem);margin:0;text-align:center;color:#f1dc9b}
+.sub{text-align:center;color:#d9c8f5;margin:4px 0 30px}
+.label{font-family:'Josefin Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:.68rem;color:#f1dc9b;display:block;margin:18px 0 8px}
+textarea,input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(217,200,245,.4);background:rgba(255,255,255,.08);color:#fff}
+textarea{min-height:140px;resize:vertical}
+.btn{display:inline-block;padding:12px 22px;border-radius:40px;border:0;cursor:pointer;background:linear-gradient(120deg,#c9a45c,#f1dc9b,#c9a45c);color:#2a1450;font-family:'Josefin Sans',sans-serif;letter-spacing:.14em;font-size:.72rem;text-transform:uppercase;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid #c9a45c;color:#f3e9ff}
+.go{margin-top:16px;width:100%}
+ul{list-style:none;padding:0;margin:26px 0 0}
+li{padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(201,164,92,.35);margin-bottom:12px}
+li b{font-size:1.3rem;font-weight:600;color:#f1dc9b}
+li code{display:block;word-break:break-all;font-size:.9rem;color:#d9c8f5;margin:6px 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:.95rem;color:#d9c8f5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bridesmaid links</h1>
+  <p class="sub">Type each bridesmaid's name on its own line. Each one gets her own letter link.</p>
+  <span class="label">Names</span>
+  <textarea id="names" placeholder="Ajokemi&#10;Aisha Bello&#10;Habibah"></textarea>
+  <span class="label">Base link</span>
+  <input id="base" type="url">
+  <button class="btn go" id="make" type="button">Make the links 💌</button>
+  <ul id="out"></ul>
+  <p class="note">Tip: you can also type a name straight onto the base link, like <code id="eg"></code></p>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var base=location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')+'bridesmaid.html';
+$('#base').value=base;
+$('#eg').textContent=base+'?name=Ajokemi';
+function linkFor(b,n){ return b+'?name='+encodeURIComponent(n).replace(/%20/g,'+'); }
+$('#make').addEventListener('click',function(){
+  var b=$('#base').value.trim().replace(/[?#].*$/,'')||base;
+  var names=$('#names').value.split(/\n|,/).map(function(n){return n.replace(/\s+/g,' ').trim()}).filter(Boolean);
+  var out=$('#out'); out.textContent='';
+  names.forEach(function(n){
+    var url=linkFor(b,n);
+    var li=document.createElement('li');
+    var t=document.createElement('b'); t.textContent=n; li.appendChild(t);
+    var c=document.createElement('code'); c.textContent=url; li.appendChild(c);
+    var row=document.createElement('div'); row.className='row';
+    var open=document.createElement('a'); open.className='btn ghost'; open.href=url; open.target='_blank'; open.rel='noopener'; open.textContent='Preview';
+    var copy=document.createElement('button'); copy.type='button'; copy.className='btn ghost'; copy.textContent='Copy link';
+    copy.addEventListener('click',function(){ try{ navigator.clipboard.writeText(url).then(function(){copy.textContent='Copied ✓'},function(){copy.textContent='Select and copy above'}); }catch(e){ copy.textContent='Select and copy above'; } });
+    var wa=document.createElement('a'); wa.className='btn'; wa.target='_blank'; wa.rel='noopener'; wa.textContent='Send on WhatsApp';
+    wa.href='https://wa.me/?text='+encodeURIComponent(n+', I have something special for you 💌\n'+url);
+    row.appendChild(open); row.appendChild(copy); row.appendChild(wa); li.appendChild(row);
+    out.appendChild(li);
+  });
+});
+})();
+</script>
+</body>
+</html>
