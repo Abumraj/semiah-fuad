@@ -214,7 +214,7 @@ $('#thanks').textContent = who ? 'Thank you, '+who+'! You just made me the happi
 var reply = 'Yes! I would love to be your bridesmaid 💕👰🏽‍♀️'+(who?' — '+who:'');
 /* Semiah's WhatsApp number, international format, digits only (e.g. 2348012345678).
    Left empty, WhatsApp opens and the bridesmaid picks the chat herself. */
-var SEMIAH_WHATSAPP = '';
+var SEMIAH_WHATSAPP = '2348165898068';
 var waNum = SEMIAH_WHATSAPP.replace(/\D/g,'');
 $('#tellBtn').href = 'https://wa.me/'+waNum+'?text='+encodeURIComponent(reply);
 if(name) $('#inviteBtn').href = './#'+encodeURIComponent(name);
